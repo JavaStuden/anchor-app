@@ -1,0 +1,86 @@
+{
+    "name" : "智能体助播",
+    "appid" : "__UNI__C0FE721",
+    "description" : "双机播报与互动",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "vueVersion" : "3",
+    "transformPx" : false,
+    "app-plus" : {
+        "usingComponents" : true,
+        "compilerVersion" : 3,
+        "privacy" : {
+            "prompt" : "template"
+        },
+        "modules" : {
+            "Audio" : {},
+            "Record" : {}
+        },
+        "distribute" : {
+            "icons" : {
+                "android" : {
+                    "ldpi" : "src/static/app-icons/app-icon-48.png",
+                    "mdpi" : "src/static/app-icons/app-icon-48.png",
+                    "hdpi" : "src/static/app-icons/app-icon-72.png",
+                    "xhdpi" : "src/static/app-icons/app-icon-96.png",
+                    "xxhdpi" : "src/static/app-icons/app-icon-144.png",
+                    "xxxhdpi" : "src/static/app-icons/app-icon-192.png"
+                },
+                "ios" : {
+                    "appstore" : "src/static/app-icons/app-icon-1024.png",
+                    "iphone" : {
+                        "app@2x" : "src/static/app-icons/app-icon-120.png",
+                        "app@3x" : "src/static/app-icons/app-icon-180.png",
+                        "spotlight@2x" : "src/static/app-icons/app-icon-80.png",
+                        "spotlight@3x" : "src/static/app-icons/app-icon-120.png",
+                        "settings@2x" : "src/static/app-icons/app-icon-58.png",
+                        "settings@3x" : "src/static/app-icons/app-icon-87.png",
+                        "notification@2x" : "src/static/app-icons/app-icon-40.png",
+                        "notification@3x" : "src/static/app-icons/app-icon-60.png"
+                    },
+                    "ipad" : {
+                        "app" : "src/static/app-icons/app-icon-76.png",
+                        "app@2x" : "src/static/app-icons/app-icon-152.png",
+                        "proapp@2x" : "src/static/app-icons/app-icon-167.png",
+                        "spotlight" : "src/static/app-icons/app-icon-40.png",
+                        "spotlight@2x" : "src/static/app-icons/app-icon-80.png",
+                        "settings" : "src/static/app-icons/app-icon-29.png",
+                        "settings@2x" : "src/static/app-icons/app-icon-58.png",
+                        "notification" : "src/static/app-icons/app-icon-20.png",
+                        "notification@2x" : "src/static/app-icons/app-icon-40.png"
+                    }
+                }
+            },
+            "android" : {
+                "minSdkVersion" : 24,
+                "enableOAID" : false,
+                "custompermissions" : true,
+                "permissions" : [
+                    "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+                    "<uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>"
+                ]
+            },
+            "ios" : {
+                "capabilities" : {
+                    "entitlements" : {}
+                },
+                "privacyDescription" : {
+                    "NSMicrophoneUsageDescription" : "仅在您主动录制克隆音色时使用麦克风。"
+                },
+                "privacyRegisterMode" : "manual",
+                "idfa" : false,
+                "UIBackgroundModes" : [ "audio" ],
+                "dSYMs" : false
+            }
+        }
+    },
+    "h5" : {
+        "router" : {
+            "mode" : "hash"
+        },
+        "title" : "智能体助播"
+    },
+    "uniStatistics" : {
+        "enable" : false
+    }
+}

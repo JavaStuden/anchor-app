@@ -1,0 +1,11 @@
+# Windows integration lab only. Validated against the adjacent project's Python source.
+fastapi==0.124.4
+uvicorn==0.38.0
+httpx==0.28.1
+python-multipart==0.0.32
+pydantic==2.10.3
+starlette==0.50.0
+pywin32==311
+pytest==9.0.2
+playwright==1.65.2
+psutil==7.1.3

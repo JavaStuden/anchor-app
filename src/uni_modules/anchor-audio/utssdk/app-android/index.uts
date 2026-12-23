@@ -1,0 +1,4 @@
+export function openSpeaker(options: string): void { AnchorBridge.open(UTSAndroid.getAppContext()!, options) }
+export function sendSpeaker(action: string, script: string): void { AnchorBridge.send(action, script) }
+export function speakerSnapshot(): string { return AnchorBridge.snapshot() }
+export function closeSpeaker(): void { AnchorBridge.close() }

@@ -1,0 +1,389 @@
+.screen {
+  max-width: 540px;
+  margin: auto;
+  padding: calc(10px + var(--status-bar-height, 0px)) 16px calc(150px + env(safe-area-inset-bottom));
+  font-size: 15px;
+  line-height: 1.5;
+  color: #272329;
+}
+.top,
+.row,
+.actions,
+.nav,
+.brand,
+.logo,
+.symbol,
+.tags {
+  display: flex;
+  align-items: center;
+}
+.top {
+  justify-content: center;
+  height: 46px;
+  position: relative;
+  font-size: 18px;
+  font-weight: 650;
+}
+.back,
+.right {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 400;
+}
+.back {
+  left: 0;
+  font-size: 34px;
+  padding-right: 24px;
+}
+.right {
+  right: 0;
+  color: #847c7e;
+}
+.row {
+  justify-content: space-between;
+  gap: 10px;
+}
+.head {
+  margin: 18px 2px 13px;
+}
+.lab {
+  color: #93531d;
+  background: #fff1df;
+  font-size: 12px;
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin: 6px 0 12px;
+}
+.sheet {
+  padding: 17px;
+  background: white;
+  border-radius: 17px;
+  margin: 12px 0;
+  box-shadow: 0 2px 7px #2f111304;
+}
+.title,
+.bold,
+.brand {
+  font-weight: 650;
+}
+.title {
+  font-size: 19px;
+}
+.muted,
+.sub,
+.excerpt {
+  color: #837c80;
+  font-size: 13px;
+}
+.sub,
+.excerpt {
+  margin-top: 8px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cut {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.tile {
+  margin: 0;
+  padding: 15px 16px;
+}
+.tile .row {
+  margin-bottom: 12px;
+}
+.tile .bold {
+  font-size: 16px;
+}
+.arrow {
+  font-size: 23px;
+  color: #b6afb1;
+  line-height: 1;
+}
+.accent,
+.value,
+.tags .on,
+.nav .accent {
+  color: #b50020;
+}
+.value,
+.digits {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.digits {
+  font-size: 31px;
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+.balance {
+  padding: 13px 17px;
+}
+.line {
+  margin-top: 15px;
+  border-top: 1px solid #f1edef;
+  padding-top: 15px;
+}
+.tags {
+  margin-top: 12px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tags text,
+.pill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  color: #8a8487;
+  background: #f6f5f5;
+}
+.tags .on {
+  background: #fff1f3;
+}
+.pill.live {
+  background: #e0f5e8;
+  color: #157143;
+}
+.pill {
+  background: #ebe8ea;
+}
+.actions {
+  gap: 9px;
+}
+.actions button {
+  flex: 1;
+  padding: 0 5px;
+}
+.screen button {
+  font-size: 14px;
+  line-height: 43px;
+  border-radius: 12px;
+  font-weight: 600;
+  background: #faebed;
+  color: #a90021;
+  margin: 12px 0 0;
+}
+.screen .red {
+  background: #b50020;
+  color: white;
+}
+.screen .plain {
+  background: white;
+  color: #ab0624;
+}
+.screen .link {
+  background: transparent;
+  color: #a5001e;
+}
+.screen button[disabled] {
+  background: #eeecee;
+  color: #aaa;
+}
+.screen .small {
+  line-height: 32px;
+  margin: 0;
+  padding: 0 15px;
+}
+.screen input,
+.screen textarea {
+  display: block;
+  margin: 12px 0;
+  padding: 12px;
+  background: #f6f6f7;
+  border-radius: 10px;
+  font-size: 15px;
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+}
+.screen textarea {
+  height: 105px;
+}
+.screen textarea.long {
+  height: 45vh;
+}
+.screen switch {
+  transform: scale(0.84);
+  transform-origin: right;
+}
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  max-width: 540px;
+  z-index: 10;
+  padding: 0 16px env(safe-area-inset-bottom);
+  background: #fff;
+  box-shadow: 0 -4px 22px #35111b08;
+}
+.dock .red {
+  flex: 1.65;
+}
+.nav {
+  justify-content: space-around;
+  text-align: center;
+  color: #817b80;
+  font-size: 12px;
+  height: 63px;
+}
+.nav > view {
+  width: 46%;
+}
+.broadcast {
+  font-size: 23px;
+  line-height: 25px;
+}
+.person {
+  height: 8px;
+  width: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  margin: 3px auto 12px;
+}
+.person:after {
+  content: '';
+  display: block;
+  height: 7px;
+  width: 15px;
+  border: 2px solid currentColor;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  transform: translate(-5.5px, 9px);
+}
+.notice {
+  position: fixed;
+  bottom: 140px;
+  left: 8%;
+  right: 8%;
+  margin: auto;
+  max-width: 430px;
+  background: #4b252d;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  z-index: 12;
+}
+.signin {
+  padding-top: 11vh;
+}
+.brand {
+  gap: 12px;
+  font-size: 20px;
+}
+.intro {
+  margin: 44px 0 8px;
+  font-size: 28px;
+  font-weight: 650;
+}
+.auth {
+  margin-top: 22px;
+  padding: 14px 20px;
+}
+.legal-consent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 12px 0 2px;
+  color: #837c80;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.legal-consent checkbox {
+  transform: scale(0.78);
+  transform-origin: left center;
+  margin-right: -4px;
+}
+.legal-link {
+  color: #a5001e;
+}
+.logo,
+.symbol {
+  justify-content: center;
+  gap: 3px;
+  height: 38px;
+  width: 38px;
+  color: #b50020;
+  background: #fff0f2;
+  border-radius: 12px;
+}
+.logo {
+  background: #b50020;
+  color: white;
+  width: 45px;
+  height: 45px;
+}
+.logo i,
+.wave i {
+  width: 2.5px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 3px;
+}
+.logo i:nth-child(even),
+.wave i:nth-child(even) {
+  height: 15px;
+}
+.logo i:nth-child(3),
+.wave i:nth-child(3) {
+  height: 22px;
+}
+.symbol:not(.wave) i {
+  display: none;
+}
+.symbol:not(.wave):before,
+.symbol:not(.wave):after {
+  content: '';
+  display: block;
+  position: absolute;
+  border: 2px solid currentColor;
+}
+.phone:before {
+  width: 12px;
+  height: 20px;
+  border-radius: 4px;
+}
+.phone:after {
+  width: 2px;
+  transform: translateY(7px);
+  border-width: 1px !important;
+}
+.page:before {
+  width: 16px;
+  height: 19px;
+  border-radius: 4px;
+}
+.page:after {
+  width: 8px;
+  height: 4px;
+  border-width: 1.5px 0 !important;
+}
+.mic:before {
+  width: 7px;
+  height: 12px;
+  border-radius: 8px;
+  transform: translateY(-3px);
+}
+.mic:after {
+  width: 15px;
+  height: 8px;
+  border-radius: 0 0 12px 12px;
+  transform: translateY(4px);
+  border-top: 0 !important;
+}

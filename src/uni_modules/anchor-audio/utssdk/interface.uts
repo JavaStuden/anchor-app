@@ -1,0 +1,4 @@
+export type OpenSpeaker = (options: string) => void
+export type SendSpeaker = (action: string, script: string) => void
+export type SpeakerSnapshot = () => string
+export type CloseSpeaker = () => void

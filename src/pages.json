@@ -1,0 +1,13 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "智能体助播" }
+    },
+    {
+      "path": "pages/legal/index",
+      "style": { "navigationBarTitleText": "协议与隐私" }
+    }
+  ],
+  "globalStyle": { "backgroundColor": "#f6f6f7", "navigationBarTextStyle": "black" }
+}

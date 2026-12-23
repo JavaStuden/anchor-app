@@ -1,0 +1,12 @@
+node_modules/
+dist/
+unpackage/
+.local/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env*
+*.keystore
+*.p12
+*.mobileprovision
+.ruff_cache/

@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "prompt": "template",
+  "title": "用户协议和隐私政策",
+  "message": "欢迎使用智能体助播。请你审慎阅读并充分理解《用户协议》和《隐私政策》。我们仅在实现账号登录、双机控制、直播互动、话术生成与播放、以及你主动使用声音克隆功能时处理必要信息。录制专属音色时会在你主动操作后申请麦克风权限。<br/><br/>请阅读<a href=\"static/legal/user-agreement.html\">《用户协议》</a>和<a href=\"static/legal/privacy-policy.html\">《隐私政策》</a>。同意后再开始使用服务。",
+  "buttonAccept": "同意并继续",
+  "buttonRefuse": "暂不同意",
+  "hrefLoader": "default",
+  "backToExit": "true",
+  "second": {
+    "title": "确认提示",
+    "message": "使用智能体助播前需要先阅读并同意<a href=\"static/legal/user-agreement.html\">《用户协议》</a>和<a href=\"static/legal/privacy-policy.html\">《隐私政策》</a>。如果不同意，将退出应用。",
+    "buttonAccept": "同意并继续",
+    "buttonRefuse": "退出应用"
+  },
+  "disagreeMode": {
+    "support": false,
+    "loadNativePlugins": false,
+    "visitorEntry": false,
+    "showAlways": true
+  }
+}
