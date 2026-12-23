@@ -24,7 +24,8 @@ export const useStudio = defineStore('studio', () => {
     wallet = ref<any>({}),
     settings = ref(defaults({})),
     lab = ref(false),
-    revision = ref('')
+    revision = ref(''),
+    scriptUpdated = ref(0)
   const voices = ref<Voice[]>([]),
     scripts = ref<Script[]>([]),
     selected = ref(''),
@@ -101,32 +102,102 @@ export const useStudio = defineStore('studio', () => {
   function ready(id: string) {
     return choosePreload(files.value, id, voiceId.value, settings.value.autoSpeechPauses)
   }
+
+  function mergeProfile(base: any, patch: any): any {
+    if (
+      !base ||
+      !patch ||
+      typeof base !== 'object' ||
+      typeof patch !== 'object' ||
+      Array.isArray(base) ||
+      Array.isArray(patch)
+    )
+      return patch
+    const result = { ...base }
+    for (const [key, value] of Object.entries(patch)) {
+      result[key] =
+        value &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        result[key] &&
+        typeof result[key] === 'object' &&
+        !Array.isArray(result[key])
+          ? mergeProfile(result[key], value)
+          : value
+    }
+    return result
+  }
+
+  function localVolumeKey() {
+    return account.value?.id ? `anchor-app-volume:${account.value.id}` : ''
+  }
+
+  function readLocalVolume() {
+    const key = localVolumeKey()
+    if (!key) return undefined
+    const value = Number(uni.getStorageSync(key))
+    return Number.isFinite(value) && value >= 0 && value <= 100 ? value : undefined
+  }
+
+  function writeLocalVolume(value: unknown) {
+    const key = localVolumeKey()
+    const volume = Number(value)
+    if (key && Number.isFinite(volume) && volume >= 0 && volume <= 100)
+      uni.setStorageSync(key, volume)
+  }
+
+  function applyAccountSnapshot(v: any) {
+    account.value = v.account
+    wallet.value = v.wallet || wallet.value
+    lab.value = false
+    const profile = defaults(v.profile || {})
+    const localVolume = readLocalVolume()
+    if (localVolume !== undefined) profile.appVolume = localVolume
+    settings.value = profile
+    revision.value = ''
+  }
+
   async function refreshProfile() {
-    const v = await request('/api/mobile/profile')
-    revision.value = v.revision
-    lab.value = v.sandbox
-    settings.value = defaults(v.profile)
-    if (v.sandbox) settings.value.autoSpeechPauses = false
+    const v = await request('/api/account/me')
+    applyAccountSnapshot(v)
   }
   async function library() {
-    const [p, f, b] = await Promise.all([
-      request('/api/scripts'),
-      request('/api/live-preloads'),
-      request('/api/live-preload-batches/latest'),
-    ])
+    // Scripts are the core library. Preloads and the latest batch are auxiliary
+    // and must not blank the whole screen when an older server omits one route.
+    const p = await request('/api/scripts')
     const x = p.profiles.find((x: any) => x.owner_id === account.value.id)
     scripts.value = x?.scripts || []
     selected.value = x?.active_script_id || scripts.value[0]?.id || ''
-    files.value = f.preloads
-    batch.value = b
+    scriptUpdated.value = Number(x?.active_updated || 0)
+    const [preloads, latest] = await Promise.allSettled([
+      request('/api/live-preloads'),
+      request('/api/live-preload-batches/latest'),
+    ])
+    if (preloads.status === 'fulfilled') files.value = preloads.value.preloads || []
+    else {
+      files.value = []
+      if (preloads.reason?.status !== 401) log('预生成音频列表暂时不可用')
+      else throw preloads.reason
+    }
+    if (latest.status === 'fulfilled') batch.value = latest.value || {}
+    else {
+      batch.value = {}
+      if (latest.reason?.status !== 401) log('生成任务状态暂时不可用')
+      else throw latest.reason
+    }
   }
   async function refresh() {
-    await Promise.all([
-      refreshProfile(),
-      library(),
-      request('/api/config').then((x) => (voices.value = x.voices)),
-      request('/api/account/wallet').then((x) => (wallet.value = x)),
+    await refreshProfile()
+    await library()
+    const [config, currentWallet] = await Promise.allSettled([
+      request('/api/config'),
+      request('/api/account/wallet'),
     ])
+    if (config.status === 'fulfilled') voices.value = config.value.voices || []
+    else if (config.reason?.status === 401) throw config.reason
+    else log('声音列表暂时不可用')
+    if (currentWallet.status === 'fulfilled') wallet.value = currentWallet.value
+    else if (currentWallet.reason?.status === 401) throw currentWallet.reason
   }
   async function login(body?: any, register = false) {
     if (body) await request('/api/account/' + (register ? 'register' : 'login'), body)
@@ -137,8 +208,7 @@ export const useStudio = defineStore('studio', () => {
       if (!body && e.status === 401) return
       throw e
     }
-    account.value = me.account
-    wallet.value = me.wallet
+    applyAccountSnapshot(me)
     await refresh()
     log('已同步账号和话术')
     clearInterval(watch)
@@ -165,10 +235,27 @@ export const useStudio = defineStore('studio', () => {
           patch.autoSpeechPauses !== settings.value.autoSpeechPauses))
     )
       throw Error('请先结束本场再更换音色或停顿设置')
-    const v = await request('/api/mobile/profile', { revision: revision.value, patch })
-    revision.value = v.revision
-    settings.value = defaults(v.profile)
-    if (lab.value) settings.value.autoSpeechPauses = false
+    const next = mergeProfile(settings.value, patch)
+    if (patch.appVolume !== undefined) writeLocalVolume(patch.appVolume)
+    const persisted: any = {}
+    for (const key of [
+      'auxiliary',
+      'habits',
+      'speakingHabits',
+      'speechRate',
+      'autoSpeechPauses',
+      'ttsVoiceId',
+      'voice',
+      'scriptLoop',
+      'scriptLoopMode',
+      'scriptLoopIds',
+      'scriptLoopRemaining',
+      'livePlatform',
+      'liveSpeechMode',
+    ])
+      if (next[key] !== undefined) persisted[key] = next[key]
+    await request('/api/account/profile', persisted, 'PUT')
+    await refreshProfile()
     if (role.value && active.value) await control('sync_settings')
     log('设置已保存')
   }
@@ -184,19 +271,32 @@ export const useStudio = defineStore('studio', () => {
     if (!x.title.trim() || !x.text.trim()) throw Error('请填写标题和内容')
     if (selectOnly) {
       if (active.value && !ready(id)) throw Error('切播前需要先生成音频')
+      const now = Math.max(Date.now(), scriptUpdated.value + 1)
       await request('/api/scripts/sync', {
         profiles: [
-          { owner_id: account.value.id, active_script_id: id, active_updated: Date.now(), scripts: [] },
+          { owner_id: account.value.id, active_script_id: id, active_updated: now, scripts: [] },
         ],
       })
     } else {
       if (active.value && x.id === state.value.script_id)
         throw Error('当前话术正在播放，请先切播或结束')
-      await request('/api/mobile/scripts', {
-        id,
-        title: x.title.trim(),
-        text: x.text.trim(),
-        previous: x.updated,
+      const now = Math.max(Date.now(), Number(x.updated || 0) + 1, scriptUpdated.value + 1)
+      const next = scripts.value.map((item) =>
+        item.id === id
+          ? { ...item, title: x.title.trim(), text: x.text.trim(), updated: now }
+          : item,
+      )
+      if (!next.some((item) => item.id === id))
+        next.push({ id, title: x.title.trim(), text: x.text.trim(), updated: now })
+      await request('/api/scripts/sync', {
+        profiles: [
+          {
+            owner_id: account.value.id,
+            active_script_id: id,
+            active_updated: now,
+            scripts: next,
+          },
+        ],
       })
     }
     await library()

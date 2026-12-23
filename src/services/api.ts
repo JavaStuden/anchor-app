@@ -6,8 +6,23 @@ if (!/^https:\/\/[a-zA-Z0-9.-]+(:\d+)?$/.test(base) && base !== 'http://127.0.0.
   throw Error('仅允许 HTTPS 服务或本地回环')
 // #endif
 let session = ''
+const SESSION_KEY = 'anchor_account_session'
+try {
+  const saved = uni.getStorageSync(SESSION_KEY)
+  if (typeof saved === 'string' && saved) session = saved
+} catch {
+  // Storage can be unavailable before the native runtime is ready.
+}
 export function nativeSession() {
   return session
+}
+function clearSession() {
+  session = ''
+  try {
+    uni.removeStorageSync(SESSION_KEY)
+  } catch {
+    // Ignore storage failures. The in-memory session is still cleared.
+  }
 }
 export class ApiError extends Error {
   constructor(
@@ -44,15 +59,24 @@ export function request<T = any>(
       withCredentials: true,
       success(r) {
         const d: any = r.data
-        if (r.statusCode < 200 || r.statusCode >= 300)
+        if (r.statusCode < 200 || r.statusCode >= 300) {
+          if (r.statusCode === 401) clearSession()
           return reject(
             new ApiError(
               r.statusCode,
               typeof d?.detail === 'string' ? d.detail : `请求失败 (${r.statusCode})`,
             ),
           )
-        if (d?.remember_token) session = d.remember_token
-        if (path === '/api/account/logout') session = ''
+        }
+        if (d?.remember_token) {
+          session = d.remember_token
+          try {
+            uni.setStorageSync(SESSION_KEY, session)
+          } catch {
+            // The current runtime can still use the in-memory token.
+          }
+        }
+        if (path === '/api/account/logout') clearSession()
         resolve(d)
       },
       fail() {
